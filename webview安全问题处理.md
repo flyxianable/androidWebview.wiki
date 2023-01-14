@@ -45,10 +45,12 @@ WebView默认开启密码保存功能 ：mWebView.setSavePassword(true)
  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
 
    // 设置是否允许通过 file url 加载的 Js代码读取其他的本地文件
+
      ws.setAllowFileAccessFromFileURLs(false);
 
    //设置是否允许通过fileurl加载的Javascript可以访问其他任何的源，
    也就是说，它包括其他的文件和http,https等其他的源（同源跨域访问）
+
    ws.setAllowUniversalAccessFromFileURLs(false);
 
  }
