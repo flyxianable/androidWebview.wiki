@@ -44,7 +44,7 @@ WebView默认开启密码保存功能 ：mWebView.setSavePassword(true)
 
 ## 四、域控制不严格漏洞
 
-其他应用可以通过恶意的file 协议的url，从而可以获取应用的内部私有文件。
+其他应用可以通过恶意的file 协议的url，从而可以获取手机的内部私有文件。
 
 ### 解决方法：关闭file域
 
