@@ -16,18 +16,26 @@ Android4.2以上，允许被JavaScript调用的方法必须以@JavascriptInterfa
 
 ## 二、WebView内置导出的searchBoxJavaBridge_对象和内置导出的accessibility和accessibilityTraversalObject对象
 
-在Android 4.4 以下的系统中存在一共三个有远程代码执行漏洞的隐藏接口。分别是位于android/webkit/webview中的“searchBoxJavaBridge”接口和android/webkit/AccessibilityInjector.java中的“accessibility”接口和“accessibilityTraversal”接口。调用此三个接口的APP在开启辅助功能选项中第三方服务的Android系统上将面临远程代码执行漏洞。
+在Android 4.4 以下的系统中存在一共三个有远程代码执行漏洞的隐藏接口。分别是位于android/webkit/webview中的“searchBoxJavaBridge”接口
+
+和android/webkit/AccessibilityInjector.java中的“accessibility”接口和“accessibilityTraversal”接口。
+
+调用此三个接口的APP在开启辅助功能选项中第三方服务的Android系统上将面临远程代码执行漏洞。
 
 ### 解决方法：移除
 
 webView.removeJavascriptInterface("searchBoxJavaBridge_");
+
 webView.removeJavascriptInterface("accessibility");
+
 webView.removeJavascriptInterface("accessibilityTraversal");
 
 ## 三、密码明文存储漏洞
 
 WebView默认开启密码保存功能 ：mWebView.setSavePassword(true)
+
 开启后，在用户输入密码时，会弹出提示框：询问用户是否保存密码；
+
 如果选择”是”，密码会被明文保到 /data/data/com.package.name/databases/webview.db 中，这样就有被盗取密码的危险。
 
 ### 解决方法：关闭密码保存功能
